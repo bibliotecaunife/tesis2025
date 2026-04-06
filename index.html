@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alerta Repositorio UNIFÉ – Set–Dic 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#f5f0e8;color:#1a2e25;font-size:14px;}
+header{background:linear-gradient(135deg,#1a4731,#2d7a50);color:#fff;padding:1rem 1.5rem;display:grid;grid-template-columns:80px 1fr 80px;align-items:center;}
+header img{height:65px;border-radius:8px;display:block;}
+.hc{text-align:center;}
+header h1{font-size:1.6rem;font-weight:900;font-family:'Inter',sans-serif;letter-spacing:-.3px;}
+header p{margin-top:.3rem;font-size:.88rem;opacity:.9;color:#d4f0e0;font-family:'Inter',sans-serif;}
+nav{background:#f0ede4;display:flex;flex-wrap:wrap;gap:.3rem;padding:.6rem .8rem;justify-content:center;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+nav button{background:#fff;color:#1a4731;border:1px solid #c8bfa0;border-radius:6px;padding:.4rem 1rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s;}
+nav button:hover{background:#e8e0cc;color:#1a4731;}
+nav button.on{background:#1a4731;color:#fff;border-color:#1a4731;}
+
+/* ===== BUSCADOR ===== */
+.search-bar-wrap{
+  background:#f0ede4;
+  padding:.5rem .8rem .7rem;
+  display:flex;
+  justify-content:center;
+  position:sticky;
+  top:46px;
+  z-index:190;
+  border-bottom:1px solid #ddd7c4;
+}
+.search-bar{
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border:1.5px solid #c8bfa0;
+  border-radius:20px;
+  padding:.3rem .9rem;
+  width:100%;
+  max-width:560px;
+  gap:.5rem;
+  transition:border-color .2s;
+}
+.search-bar:focus-within{
+  border-color:#1a4731;
+  box-shadow:0 0 0 3px rgba(26,71,49,.1);
+}
+.search-bar svg{flex-shrink:0;opacity:.5;}
+.search-bar input{
+  border:none;
+  outline:none;
+  width:100%;
+  font-family:'Inter',sans-serif;
+  font-size:.85rem;
+  color:#1a2e25;
+  background:transparent;
+}
+.search-bar input::placeholder{color:#999;font-size:.83rem;}
+.search-count{
+  font-size:.75rem;
+  color:#1a4731;
+  font-weight:700;
+  white-space:nowrap;
+  flex-shrink:0;
+  background:#e6f4ec;
+  padding:.15rem .55rem;
+  border-radius:10px;
+  display:none;
+}
+.search-count.visible{display:inline-block;}
+.no-results{
+  text-align:center;
+  padding:2rem;
+  color:#888;
+  font-size:.9rem;
+  display:none;
+}
+/* ===== FIN BUSCADOR ===== */
+
+.sec{display:none;}.sec.on{display:block;}
+main{max-width:860px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+.card{background:#fffdf5;border:1px solid #d4c9a0;border-radius:4px;margin-bottom:1.3rem;padding:1.1rem 1.4rem;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+.card.hidden{display:none;}
+.card-badge{display:inline-block;color:#fff;font-size:.82rem;font-weight:700;padding:.22rem .8rem;border-radius:3px;margin-bottom:.55rem;font-family:'Arial',sans-serif;letter-spacing:.3px;text-transform:uppercase;}
+.card-titulo{display:block;font-size:.95rem;font-weight:800;color:#1a5c38;text-decoration:underline;margin-bottom:.55rem;line-height:1.5;font-family:'Inter',sans-serif;}
+.card-titulo:hover{color:#b8960c;}
+.card-field{font-size:.84rem;color:#2a3a30;margin-bottom:.3rem;font-family:'Inter',sans-serif;}
+.card-field strong{color:#1a4731;}
+.card-resumen{font-size:.83rem;color:#374151;line-height:1.7;text-align:justify;margin-top:.5rem;font-family:'Inter',sans-serif;line-height:1.75;}
+.seccion-titulo{font-size:1rem;font-weight:800;color:#fff;border-left:4px solid #f0b429;padding:.45rem 1rem;background:#0d47a1;margin-bottom:1rem;font-family:'Inter',sans-serif;border-radius:4px;text-transform:uppercase;letter-spacing:.6px;}
+.seccion-titulo.hidden{display:none;}
+</style>
+</head>
+<body>
+<header>
+<img alt="UNIFÉ" src="https://image2url.com/r2/default/images/1775497911434-c462eb68-9931-4832-98b3-d565c3381a3a.jpg"/>
+<div class="hc">
+<h1>Alerta Repositorio UNIFÉ</h1>
+<p>Setiembre – Diciembre 2025</p>
+</div>
+<div></div>
+</header>
+
+<nav>
+<button class="on" onclick="tab('tesis',this)">📄 TESIS (53)</button>
+<button onclick="tab('libros',this)">📖 LIBROS (5)</button>
+<button onclick="tab('pubs',this)">🔬 PUBLICACIONES (6)</button>
+<button onclick="tab('docs',this)">📁 DOCUMENTOS DE REPOSITORIO</button>
+</nav>
+
+<!-- BUSCADOR -->
+<div class="search-bar-wrap">
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#1a4731" stroke-width="2.5">
+      <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Buscar título, autor, resumen..." oninput="filterCards()" autocomplete="off"/>
+    <span class="search-count" id="searchCount"></span>
+  </div>
+</div>
+<!-- FIN BUSCADOR -->
+
+<main>
+<div class="sec on" id="tesis">
+<div class="seccion-titulo" id="sec-licenciatura" style="background:#c8e6c9;border-left-color:#2e7d32;color:#1b5e20;text-align:center;">🎓 LICENCIATURA</div>
+<div class="card">
+<span class="card-badge" style="background:#e65100;">Título Profesional de Arquitecta</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1542" target="_blank">Título: Centro de divulgación científica y emprendimiento tecnológico de ciencias espaciales en Pucusana</a>
+<div class="card-field"><strong>Autor:</strong> Bustamante Romero, Elsa Luz</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Arquitectura</div>
+<div class="card-resumen"><strong>Resumen:</strong> Actualmente, mucha de la tecnología que usamos a diario tiene un origen ligado a las ciencias espaciales, origen que comenzó por la fascinación de descubrir el espacio, incitado por los recursos culturales, entre ellos, los centenares de lugares que divulgan sobre la importancia de las ciencias espaciales en el desarrollo de la humanidad. En contraposición, Lima dispone únicamente de dos planetarios o lugares de divulgación espacial que no se dan abasto por la innumerable cantidad de público interesado en estas ciencias, enmarcado en gran parte, por escolares y universitarios que ven en las ciencias espaciales sólo un pasatiempo y no una carrera con potencial tecnológico, ante la falta de desarrollo de este sector en el Perú. En efecto, la propuesta de diseño arquitectónico de esta tesis tiene como propósito la creación de un sitio que congregue ambientes que promuevan el vínculo de la divulgación con el emprendimiento tecnológico desde la transferencia de conocimiento de las ciencias espaciales, dando como resultado el fortalecimiento de la investigación, el desarrollo y la innovación (I+D+I) en este sector. Por último y no menos importante, la propuesta está situada en el distrito de Pucusana en Lima, en una de las zonas con mayor índice de crecimiento en el sector espacial en los últimos años.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#e65100;">Título Profesional de Arquitecta</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1511" target="_blank">Título: Centro de neurorehabilitación biofílico: aplicación del paisajismo sensorial terapéutico en el distrito de Pachacamac, Lima</a>
+<div class="card-field"><strong>Autor:</strong> Luque Arce, Jennifer</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Arquitectura</div>
+<div class="card-resumen"><strong>Resumen:</strong> El proyecto muestra la problemática que existe gracias a la inexistencia de centros de salud especializados en problemas neurológicos, generando una falta de atención medica en los pobladores de la zona. El objetivo de este estudio es desarrollar un Centro de Neurorehabilitación Biofílico, en el cual los usuarios sientan una conexión constante y directa con el paisaje natural, logrando un impacto positivo en la recuperación de los usuarios.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#e65100;">Título Profesional de Arquitecta</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1525" target="_blank">Título: Centro de salud mental biofílico para las víctimas de violencia y conflicto armado interno en Ayacucho</a>
+<div class="card-field"><strong>Autor:</strong> Condori Llana, Yojara Jarumi; Jayo Jiménez, Stefany</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Arquitectura</div>
+<div class="card-resumen"><strong>Resumen:</strong> El proyecto presenta una problemática que radica en la gran demanda de los pobladores con trastornos en el bienestar mental, víctimas de la violencia y conflicto interno armado, los cuales no han recibido una adecuada atención en el transcurso de los años. El objetivo del estudio es desarrollar un Centro de Salud Mental Biofílico, con espacios dinámicos vivenciales e interconectados con la naturaleza para las víctimas de violencia y conflicto armado interno en el departamento de Ayacucho.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#e65100;">Título Profesional de Arquitecta</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1545" target="_blank">Título: Centro geriátrico biofílico para brindar bienestar integral al adulto mayor en Comas</a>
+<div class="card-field"><strong>Autor:</strong> Cabrera Paz, Ericka Fiorella</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Arquitectura</div>
+<div class="card-resumen"><strong>Resumen:</strong> El proyecto tiene el propósito de abordar la problemática de la falta de infraestructura correcta para el cuidado de las personas mayores. El objetivo principal es integrar la biofilia al diseño arquitectónico del Centro Geriátrico, con el fin de proponer un lugar donde se promueva el bienestar físico y mental de los adultos mayores.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1548" target="_blank">Título: Libertad de expresión y la vulneración del derecho a la intimidad de personajes públicos de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Salvatierra Villanueva, Allisson Lissett; Santos Moreno, Anabel</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> Se planteó como objetivo principal determinar la influencia del ejercicio de la libertad de expresión de los programas de espectáculos sobre el derecho fundamental a la intimidad de personajes públicos. Se desarrollaron alcances sobre los derechos fundamentales a la libertad de expresión y a la intimidad. Se concluyó que el ejercicio de la libertad de expresión de programas de espectáculos de Lima influye en el derecho fundamental a la intimidad de personajes públicos al emitir opiniones sobre la vida íntima de estos últimos.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1494" target="_blank">Título: Responsabilidad de las entidades financieras en la protección del consumidor financiero en casos de phishing</a>
+<div class="card-field"><strong>Autor:</strong> Vargas López, Demmy Nicolle</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El phishing es una amenaza en continua evolución, que afecta a los consumidores financieros, por lo que, las entidades financieras se ven obligadas a implementar estrategias de prevención más rigurosas. El objetivo es analizar la relación entre la responsabilidad de las entidades financieras y la protección del consumidor financiero en casos de phishing.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1514" target="_blank">Título: Criterios para establecer la regulación de las sanciones por responsabilidad del franquiciante o franquiciado en Perú</a>
+<div class="card-field"><strong>Autor:</strong> Andía Pajuelo, Andrea Fiorelly; Milla Paz, Maria Cristina</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> Se analizó si los criterios que aplica Indecopi para resolver controversias entre el consumidor y una empresa franquiciante desnaturalizan el contrato de franquicia entre las partes, así como la vulneración de los principios del Procedimiento Administrativo Sancionador.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1513" target="_blank">Título: Dominio eminencial y la adquisición de buena fe en materia forestal y fauna silvestre - Perú</a>
+<div class="card-field"><strong>Autor:</strong> Hernández Gómez, Eliana Del Carmen; Castro Tito, Yasmin Graciela</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es analizar si prevalece el dominio eminencial del Estado sobre los recursos, productos y frutos forestales y de fauna silvestre obtenidos de manera contraria a la ley frente a la adquisición de buena fe del poseedor sobre los bienes muebles.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1552" target="_blank">Título: Nepotismo en la contratación de locadores de servicio de la municipalidad distrital de San Borja, 2023</a>
+<div class="card-field"><strong>Autor:</strong> Alvarado Ulloa, Leslie Isabel; Távara Cherres, Yeremy Paola</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 2</div>
+<div class="card-resumen"><strong>Resumen:</strong> Investigar supuestos casos de nepotismo en la contratación de locadores de servicio en la Municipalidad Distrital de San Borja. Se analizaron órdenes de servicio concluyendo presuntivamente la existencia de casos de nepotismo en las contrataciones de locadores durante el año 2023.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1565c0;">Título Profesional de Abogada</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1540" target="_blank">Título: Principio de responsabilidad administrativa y reparación del daño en la suspensión de vuelos caso Corpac S.A.</a>
+<div class="card-field"><strong>Autor:</strong> Acuña Quispe, Alexandra Valeria; Cutipa Quintanilla, Karen Akemi</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Derecho - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito es describir de qué manera el principio de responsabilidad administrativa garantiza la reparación del daño a los administrados perjudicados por parte de la entidad estatal en el caso Corpac S.A. sobre suspensión de vuelos.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#00838f;">Título Profesional – Licenciada en Administración de Negocios Internacionales</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1495" target="_blank">Título: Estrategias de comercialización y su relación con la exportación de la papa amarilla Tumbay de Huánuco hacia Bélgica -2024</a>
+<div class="card-field"><strong>Autor:</strong> Manrique Valle, Nicole Anali; Rodriguez Ramirez, Jimena Andrea Ysabel</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Administración de Negocios Internacionales</div>
+<div class="card-resumen"><strong>Resumen:</strong> El análisis tiene como objetivo describir estrategias de comercialización para promover la exportación de papa amarilla Tumbay de la región de Huánuco a Bélgica. La investigación concluyó que la aplicación de estrategias de comercialización impulsa la exportación de la papa amarilla Tumbay al mercado de Bélgica.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#00838f;">Título Profesional – Licenciada en Administración de Negocios Internacionales</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1555" target="_blank">Título: Gestión logística e importación de útiles escolares para su comercialización en el mercado peruano</a>
+<div class="card-field"><strong>Autor:</strong> Gonzales Samame, Jamiled Mariana; Inga Rodriguez, Alison Jovana</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Administración de Negocios Internacionales</div>
+<div class="card-resumen"><strong>Resumen:</strong> Esta investigación busca determinar cómo se relacionan la gestión logística y la importación entorno a la adquisición de los útiles escolares para su comercialización dentro del mercado peruano.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#00838f;">Título Profesional – Licenciada en Administración de Negocios Internacionales</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1508" target="_blank">Título: Gestión comercial e influencia en exportación de café de cooperativa cafetalera Selva Alta hacia Alemania - 2024</a>
+<div class="card-field"><strong>Autor:</strong> Inca Villagomez, Maria Elena del Pilar; Rodríguez Lara, Sadith Meliza</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Administración de Negocios Internacionales</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue describir la influencia de la gestión comercial en las exportaciones de café de la Cooperativa Cafetalera Selva Alta hacia Alemania. La falta de conocimiento y aplicación de una adecuada gestión comercial genera que la exportación de café disminuya y no vayan acorde con la demanda que representa el mercado alemán.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#558b2f;">Título Profesional – Licenciada en Ciencias de la Comunicación</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1528" target="_blank">Título: Propuesta de un plan de comunicación interna en una radioemisora religiosa</a>
+<div class="card-field"><strong>Autor:</strong> Ruiz Francia, Hodaly Belén</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Ciencias de la Comunicación</div>
+<div class="card-resumen"><strong>Resumen:</strong> El presente trabajo propone un plan comunicativo para el fortalecimiento de la comunicación interna en una radioemisora religiosa en la provincia de Otuzco del departamento de La Libertad. Se concluyó que la comunicación interna contribuye a mantener debidamente informado al colaborador, fortaleciendo las relaciones laborales, el trabajo en equipo y el compromiso laboral.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#ad1457;">Título Profesional – Licenciada en Educación Especial, Especialidad: Audición, Lenguaje y Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1553" target="_blank">Título: Conocimiento sobre adaptaciones curriculares para niños con hipoacusia leve - moderada en docentes de EBE - Lima Metropolitana</a>
+<div class="card-field"><strong>Autor:</strong> Alegria Baldeon, Karelia Daniela; Jiménez Aranda, Fiorella</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Especial, Especialidad: Audición, Lenguaje y Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es identificar el nivel de conocimiento de la aplicabilidad de las adaptaciones curriculares para niños con hipoacusia leve-moderada en docentes de Educación básica especial. Los resultados evidencian que un alto porcentaje de los docentes de EBE muestran conocimientos sobre la aplicación de las adaptaciones curriculares.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#ad1457;">Título Profesional – Licenciada en Educación Especial. Especialidad: Audición, Lenguaje y Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1556" target="_blank">Título: Nivel de desarrollo del componente fonético-fonológico en estudiantes con TEA de un cebe privado y público</a>
+<div class="card-field"><strong>Autor:</strong> Alvarez Chávez, María Luisa; Velasquez Martinez, Nadir Mahattma</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Especial, Especialidad: Audición, Lenguaje y Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es determinar el nivel de desarrollo del componente fonético-fonológico en niños con Trastorno del Espectro Autista (TEA) en un CEBE privado y en un CEBE público. Los resultados demuestran que el nivel de desarrollo del componente fonético-fonológico en niños con TEA se ve influenciado por factores como la intervención pedagógica, el tratamiento terapéutico y apoyo familiar.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6d4c41;">Título Profesional – Licenciada en Educación Especial Especialidad: Discapacidad Intelectual y Multidiscapacidad</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1554" target="_blank">Título: Habilidades de la vida diaria para la autonomía en adolescentes con síndrome down</a>
+<div class="card-field"><strong>Autor:</strong> Castillo Sagastegui, Ariana del Carmen; Miranda Peña, Marcela Emperatriz</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Especial, Especialidad: Discapacidad Intelectual y Multidiscapacidad</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue describir las habilidades de la vida diaria orientadas al desarrollo de la autonomía de los adolescentes con Síndrome Down. Los resultados destacan que el desarrollo de habilidades fue variado respondiendo a las características de los adolescentes, destacándose la adquisición de las habilidades básicas de la vida diaria en contraste al desarrollo de las instrumentales.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6d4c41;">Título Profesional – Licenciada en Educación Especial. Especialidad: Discapacidad Intelectual y Multidiscapacidad</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1549" target="_blank">Título: La micro competencia de regulación emocional en estudiantes con TEA del nivel primaria</a>
+<div class="card-field"><strong>Autor:</strong> Flores Flores, Paula Gabriela; Villanueva Flores, Alisú Iveth</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Especial, Especialidad: Discapacidad Intelectual y Multidiscapacidad</div>
+<div class="card-resumen"><strong>Resumen:</strong> La investigación se centró en describir las características de la microcompetencia de regulación emocional en estudiantes con TEA de nivel primaria. Los resultados mostraron que los estudiantes con TEA presentan dificultades en la microcompetencia de regulación emocional, especialmente en la regulación de los impulsos y tolerancia a la frustración.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#f57f17;">Título Profesional – Licenciada en Educación Inicial</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1547" target="_blank">Título: Nivel de conocimientos y actitudes de los docentes de educación inicial sobre el TDAH</a>
+<div class="card-field"><strong>Autor:</strong> Torres Pirca, Maria Fernanda; Valle Marroquin, María Fe</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Inicial</div>
+<div class="card-resumen"><strong>Resumen:</strong> El estudio muestra el nivel de conocimiento y actitud que tienen los docentes de educación inicial en base a los alumnos con Trastorno de Déficit de Atención e Hiperactividad (TDAH). Se concluyó que 95% de los docentes de educación inicial tenían un nivel logrado en cuanto a conocimientos del TDAH.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#f57f17;">Título Profesional – Licenciada en Educación Inicial</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1550" target="_blank">Título: Desarrollo psicomotor de niños de inicial de instituciones educativas privadas con enfoque pedagógico diferenciado Lima</a>
+<div class="card-field"><strong>Autor:</strong> Arias Cucho, Maarja Aldana; Moreano Chavez, Edita Zorayda</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Inicial</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue determinar la diferencia en el nivel de desarrollo psicomotor de niños del ciclo II pertenecientes a instituciones educativas privadas con enfoques pedagógicos diferenciados en Lima, 2024.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#f57f17;">Título Profesional – Licenciada en Educación Inicial</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1557" target="_blank">Título: Nivel de desarrollo psicomotor en niños de 3 y 4 años de dos instituciones educativas de Lima Metropolitana</a>
+<div class="card-field"><strong>Autor:</strong> Córdova Llanos, Ximena del Pilar; Gutiérrez Esquén, Maria Elena</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Inicial</div>
+<div class="card-resumen"><strong>Resumen:</strong> El estudio analiza el desarrollo psicomotor en niños de 3 y 4 años de dos instituciones educativas de Lima Metropolitana, evaluando coordinación, lenguaje y motricidad. Se concluye que los enfoques pedagógicos diferenciados influyen significativamente en el desarrollo psicomotor de los niños.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4527a0;">Título Profesional – Licenciada en Educación Primaria</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1517" target="_blank">Título: Influencia de la gamificación en la comprensión lectora en estudiantes de cuarto grado de una institución educativa particular de Ica, 2024</a>
+<div class="card-field"><strong>Autor:</strong> Condori Palomino, Joselyn Noemi; Martinez Elguera, Marjorie Geraldine</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Primaria</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo principal es analizar cómo incide la aplicación de estrategias de gamificación en el desarrollo de la comprensión lectora de los alumnos de cuarto grado de una institución educativa privada ubicada en Ica, durante el año 2024. Se concluyó que existe influencia significativa de la gamificación en la comprensión lectora.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4527a0;">Título Profesional – Licenciada en Educación Primaria</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1529" target="_blank">Título: La práctica filosófica en la enseñanza de niños y niñas de una institución educativa privada de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Rodriguez Medina, Valeria Cristina</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Primaria</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es comprender la práctica filosófica en la enseñanza de niños y niñas en una escuela privada de Lima. Los resultados mostraron que la enseñanza de la filosofía es determinada por el diálogo y la capacidad de cuestionamiento que se generan en el proceso filosófico.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4527a0;">Título Profesional – Licenciada en Educación Primaria</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1546" target="_blank">Título: Nivel de logro de competencias matemáticas en estudiantes de segundo de una escuela pública y privada</a>
+<div class="card-field"><strong>Autor:</strong> Cordova Lopez, Marisol Belén; Yataco Quispe, Viviana Fiorella</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Primaria</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito es comparar el nivel de logro de las competencias matemáticas de los estudiantes de segundo grado de una institución pública y privada. Los estudiantes de instituciones privadas presentan un mayor nivel de logro, aunque la diferencia no es muy significativa.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4527a0;">Título Profesional – Licenciada en Educación Primaria</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1507" target="_blank">Título: Producción de textos en estudiantes de cuarto grado de primaria en institución educativa pública de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Arroyo Flores, Roxana</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Primaria</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue describir el nivel de la producción de textos en estudiantes del cuarto grado de educación primaria de una institución pública ubicada en el distrito de Ate, Lima.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4527a0;">Título Profesional – Licenciada en Educación Primaria</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1538" target="_blank">Título: Relación entre disciplina positiva y gestión de aula del docente de educación primaria</a>
+<div class="card-field"><strong>Autor:</strong> Paucar Tantaruna, Raquel Jimena; Reyes Egoavil, Alessia</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Educación Primaria</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo general fue determinar la relación entre las variables de la disciplina positiva y la gestión de aula en docentes de Educación Primaria. Se concluyó que la disciplina positiva y la gestión de aula no guardan una correlación entre sí.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#00695c;">Título Profesional – Licenciada en Educación Secundaria. Especialidad de idiomas: Francés</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1558" target="_blank">Título: Tendencias y orientaciones en las estrategias de comprensión lectora en idioma Francés en modalidad básica regular</a>
+<div class="card-field"><strong>Autor:</strong> Vilchez Gonzáles, Olinda Airola</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Educación Secundaria. Especialidad: Francés</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue analizar artículos académicos en revistas indexadas que tracen las tendencias y orientaciones en las estrategias de comprensión lectora en el aprendizaje del idioma francés en estudiantes de modalidad Básica Regular.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#c62828;">Título Profesional – Licenciada en Nutrición y Dietética</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1559" target="_blank">Título: Efecto del consumo de lupinus mutabilis ("tarwi") en la glucosa basal de adultos en Lima, 2024</a>
+<div class="card-field"><strong>Autor:</strong> Perez Barrientos, Yovanna Marleny; Ruelas Ocampo, Maggie Betty</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Nutrición y Dietética - 2</div>
+<div class="card-resumen"><strong>Resumen:</strong> Se evaluó el efecto del consumo de una bebida elaborada con Lupinus mutabilis (tarwi) sobre los niveles de glucosa basal de adultos prediabéticos y normoglucémicos. El consumo de una bebida a base de tarwi resultó ser eficaz para reducir los niveles de glucosa basal en adultos prediabéticos.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#c62828;">Título Profesional – Licenciada en Nutrición y Dietética</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1535" target="_blank">Título: Ingesta nutricional y composición corporal en estudiantes residentes de un comedor universitario Lima - 2024</a>
+<div class="card-field"><strong>Autor:</strong> Chavez Rivera, Wendy; Ramos Espinoza, Doris Lizet</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Nutrición y Dietética - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es determinar la relación entre la ingesta nutricional y la composición corporal en estudiantes residentes de una universidad de Lima. Los resultados muestran una dieta hipercalórica con exceso de macronutrientes y porcentaje de grasa por encima de los valores normales.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1504" target="_blank">Título: Estrés laboral y calidad de vida laboral en colaboradores de una empresa privada en Lima-Metropolitana</a>
+<div class="card-field"><strong>Autor:</strong> Sánchez Garcia, Fabiola Alejandra; Sanchez Rodriguez, María Betsabé</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito es establecer la relación entre el estrés laboral y la calidad de vida en los colaboradores de una empresa privada en Lima Metropolitana. Los resultados evidencian una relación negativa y significativa: un mayor nivel de estrés laboral se asocia con una disminución de calidad de vida.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1519" target="_blank">Título: Acoso escolar y sintomatología depresiva en adolescentes de una institución educativa estatal del distrito de Ate, Lima</a>
+<div class="card-field"><strong>Autor:</strong> Altamirano Carrasco, Lizeth Geraldine</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue determinar la relación entre el acoso escolar y la sintomatología depresiva en adolescentes de una institución educativa estatal del distrito de Ate. Los resultados demostraron una correlación directa y muy significativa entre ambas variables.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1503" target="_blank">Título: Clima organizacional y desempeño laboral en una microempresa de administración inmobiliaria de Lima Metropolitana, 2024</a>
+<div class="card-field"><strong>Autor:</strong> Robles Vigo, Alanis Alessandra; Sánchez Alzamora, Nicole Liseth</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es analizar la relación entre el clima organizacional y desempeño laboral en una microempresa del sector de administración inmobiliaria en Lima Metropolitana. Los resultados evidenciaron una correlación significativa y positiva entre el clima organizacional y el desempeño laboral general.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1509" target="_blank">Título: Dinámica familiar y soledad - aislamiento en estudiantes del nivel secundaria de Villa El Salvador, Lima, 2024</a>
+<div class="card-field"><strong>Autor:</strong> Reátegui Huamaní, Angela</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 2</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es conocer la relación entre la dinámica familiar y la soledad-aislamiento en estudiantes de secundaria de Villa El Salvador. Los hallazgos reportaron una correlación negativa moderada entre la dinámica familiar y los niveles de soledad y aislamiento.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1527" target="_blank">Título: Funcionamiento cognitivo en niños y adolescentes institucionalizados de Lima durante el contexto de pandemia</a>
+<div class="card-field"><strong>Autor:</strong> Ballón Cárdenas, Fiorella Emma; Pardo Pajuelo, Norma Paulina</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 2</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue comparar el funcionamiento cognitivo entre niños y adolescentes institucionalizados de Lima durante el contexto de pandemia. La habilidad visoespacial fue la función mejor desarrollada mientras que la comprensión verbal fue la más deficiente.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1526" target="_blank">Título: Inteligencia emocional y estilos de afrontamiento al estrés en colaboradores asistenciales de un centro de acogida residencial en Lima</a>
+<div class="card-field"><strong>Autor:</strong> Ballarta Artica, Leticia Marisol; Tello Chipana, Andrea Milagros</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito fue determinar la relación entre inteligencia emocional con los estilos de afrontamiento al estrés en colaboradores asistenciales de un Centro de Acogida Residencial en Lima. Los resultados demuestran una correlación directa entre la inteligencia emocional con el estilo de afrontamiento enfocado al problema.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1512" target="_blank">Título: Inteligencia emocional y resiliencia en estudiantes de instituciones educativas de Lima Sur, 2024</a>
+<div class="card-field"><strong>Autor:</strong> Ignacio Aranibar, Nury Valery</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito fue identificar la relación entre la inteligencia emocional y la resiliencia en estudiantes de instituciones educativas de Lima Sur. Los hallazgos indicaron que el 78.13% de los estudiantes presentaron un nivel medio de inteligencia emocional, con una correlación positiva y estadísticamente significativa entre ambas variables.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1522" target="_blank">Título: Revisión sistemática: autoconcepto en personas con discapacidad visual</a>
+<div class="card-field"><strong>Autor:</strong> Rojas Montenegro, Maria Fernanda</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo principal es analizar el autoconcepto en personas con discapacidad visual mediante una revisión sistemática. Los hallazgos evidencian que las personas con discapacidad visual presentan predominantemente niveles medios a bajos de autoconcepto, con mayor vulnerabilidad en las dimensiones física y emocional.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1505" target="_blank">Título: Estilos parentales disfuncionales y desconexión emocional en adolescentes de una institución educativa estatal del Callao</a>
+<div class="card-field"><strong>Autor:</strong> Oliva Porras, Fiorela</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 2</div>
+<div class="card-resumen"><strong>Resumen:</strong> La investigación tiene como finalidad determinar la relación entre los estilos parentales disfuncionales y la desconexión emocional en adolescentes de una institución educativa estatal del Callao. Los resultados mostraron que existe una correlación altamente significativa entre los estilos parentales disfuncionales paterno y materno con la desconexión emocional.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#6a1b9a;">Título Profesional – Licenciada en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1510" target="_blank">Título: Conocimiento y actitudes hacia el embarazo adolescente en estudiantes de una institución educativa de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Quispe Loarte, Gabriela Elizabeth; Cárdenas Rodríguez, Christina Brigitte</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-field"><strong>Programa:</strong> Carrera Profesional de Psicología - 1</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue determinar la relación entre el conocimiento y las actitudes hacia el embarazo adolescente de una Institución Educativa Pública de Lima. Los resultados evidenciaron la relación estadísticamente significativa entre el conocimiento y las actitudes hacia el embarazo adolescente.</div>
+</div>
+
+<div class="seccion-titulo" id="sec-maestria" style="background:#e1bee7;border-left-color:#7b1fa2;color:#4a148c;text-align:center;">🎓 MAESTRÍA / MAGÍSTER</div>
+<div class="card">
+<span class="card-badge" style="background:#1a237e;">Maestra en Derecho Civil con mención en Derecho de Familia</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1537" target="_blank">Título: El interés superior del niño y su afectación en los procesos de contravención</a>
+<div class="card-field"><strong>Autor:</strong> Fuentes Ramos, Liliana</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Derecho Civil con Mención en Derecho de Familia</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es determinar si existe afectación al interés superior del niño en los procesos de contravención. Esta investigación pretende ser de reflexión a los operadores de justicia, a fin de que se respeten los plazos en los procesos de contravención.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#37474f;">Maestra/Maestro en Educación con mención en Tecnología Educativa</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1516" target="_blank">Título: Relación entre competencia digital y competencia mediática en docentes de educación básica regular</a>
+<div class="card-field"><strong>Autor:</strong> Arangoitia Pereira, Yenny Elizabeth; Ruiz Santa Cruz, Rodrigo Sebastian</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Educación con Mención en Tecnología Educativa</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito fue analizar la relación entre las competencias digitales y las competencias mediáticas en docentes de educación básica regular de Lima Metropolitana. Los resultados evidenciaron una relación significativa tanto entre ambas variables como entre las competencias digitales y las dimensiones de las competencias mediáticas.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4e342e;">Maestra en Educación con mención en Problemas de Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1543" target="_blank">Título: Efectividad del programa "Makikuna" para la mejora del nivel de motricidad fina en educación inicial</a>
+<div class="card-field"><strong>Autor:</strong> Matos Garcia, Beatriz Yolanda; Muñoz Piana, Cecilia del Carmen</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Educación con mención en Problemas de Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> La investigación tiene como objetivo determinar la efectividad del programa "MAKIKUNA" en el desarrollo de la motricidad fina. Los datos evidencian de manera estadísticamente significativa que el programa tuvo un impacto positivo en el desarrollo de la motricidad fina del grupo experimental.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4e342e;">Maestra en Educación con mención en Problemas de Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1536" target="_blank">Título: Efectos del programa INFILEE en la competencia lectora en estudiantes de 3ro de primaria de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Jimenez Bayona, Yngrid Balbina</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Educación con Mención en Problemas de Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> El estudio estableció el efecto del programa INFILEE, basado en inferencias, en la competencia lectora de estudiantes de 3er grado de primaria de un colegio público del distrito de Comas.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4e342e;">Maestra en Educación con mención en Problemas de Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1539" target="_blank">Título: El juego y las habilidades de precálculo en niños de 5 años de una IEP - Lima</a>
+<div class="card-field"><strong>Autor:</strong> Chávez Ormeño, María Claudia; Naupay Morales, Claudia Norma</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Educación con Mención en Problemas de Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito es identificar la relación entre el juego y las habilidades de precálculo en niños de 5 años. Al concluir la investigación se determinó que el juego sí tiene una relación significativa en las habilidades de precálculo.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#4e342e;">Magíster en Educación con mención en Problemas de Aprendizaje</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1541" target="_blank">Título: Efecto del programa "Aprendemos Juntos" en el lenguaje oral y lectoescritura en estudiantes – 2do grado – Pasco</a>
+<div class="card-field"><strong>Autor:</strong> Menocal Huillca, Melina Jina</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Educación con mención en Problemas de Aprendizaje</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue evaluar los efectos del programa "Aprendamos juntos" en el desarrollo del lenguaje oral, la lectura y la escritura en escolares del segundo grado de la provincia de Oxapampa, Pasco. Los hallazgos evidenciaron que el programa tuvo un impacto positivo.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#880e4f;">Maestra en Psicología con mención en Diagnóstico e Intervención Psicoeducativa</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1523" target="_blank">Título: Relación entre la adaptación de conducta y las estrategias para el aprendizaje y motivación en escolares</a>
+<div class="card-field"><strong>Autor:</strong> Peña Herrera, Claudia Beatriz; Peralta Condori, Jackeline Sandra</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Psicología con Mención en Diagnóstico e Intervención Psicoeducativa</div>
+<div class="card-resumen"><strong>Resumen:</strong> El estudio examina la relación entre las variables de adaptación de conducta con las estrategias de aprendizaje y motivación en escolares de segundo y tercero de secundaria. Los hallazgos reflejan que existen relaciones parcialmente significativas entre las dimensiones de adaptación personal, familiar y social con las estrategias para el aprendizaje y motivación.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1b5e20;">Maestra en Psicología con mención en Psicología Clínica y de la Salud</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1521" target="_blank">Título: Estilos de afrontamiento y salud mental en comerciantes de un mercado minorista de Lima Metropolitana</a>
+<div class="card-field"><strong>Autor:</strong> Marmolejo Rosales, Noelia Tatiana</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Psicología con Mención en Psicología Clínica y de la Salud</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue delimitar la relación entre los estilos de afrontamiento y salud mental en comerciantes de un mercado minorista de Lima Metropolitana. El 46% presenta buena salud mental y el 54% mala salud mental. Se halló una relación inversa baja altamente significativa entre los estilos de afrontamiento y la Salud Mental.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1b5e20;">Maestra en Psicología con mención en Psicología Clínica y de la Salud</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1534" target="_blank">Título: Funcionamiento familiar y dependencia a los videojuegos en adolescentes de Villa El Salvador</a>
+<div class="card-field"><strong>Autor:</strong> Aldazabal Medina, Jesika; Huamani Munaylla, Stefany</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Psicología con Mención en Psicología Clínica y de la Salud</div>
+<div class="card-resumen"><strong>Resumen:</strong> La finalidad fue analizar la relación entre el funcionamiento familiar y la dependencia a los videojuegos en adolescentes de dos instituciones educativas de Villa El Salvador. Los resultados evidenciaron una relación significativa, negativa y débil entre el funcionamiento familiar y la dependencia a los videojuegos.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#1b5e20;">Maestro en Psicología con mención en Psicología Clínica y de la Salud</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1524" target="_blank">Título: Calidad de vida y bienestar psicológico en estudiantes de secundaria de una institución educativa de Huanta</a>
+<div class="card-field"><strong>Autor:</strong> Torres Torres, Jesus Miguel</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Maestría en Psicología con Mención en Psicología Clínica y de la Salud</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue determinar la relación entre la calidad de vida y el bienestar psicológico en los estudiantes de secundaria de una institución educativa en Huanta. Se halló una correlación positiva moderada y significativa de la calidad de vida y el bienestar psicológico.</div>
+</div>
+
+<div class="seccion-titulo" id="sec-doctorado" style="background:#ffcdd2;border-left-color:#c62828;color:#b71c1c;text-align:center;">🎓 DOCTORADO</div>
+<div class="card">
+<span class="card-badge" style="background:#0277bd;">Doctora en Educación</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1551" target="_blank">Título: Competencias interculturales, identidad nacional y comportamiento ecológico de estudiantes de educación de ciencias sociales de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Gutiérrez Jiménez, Cindy Fiorella</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Doctorado en Educación</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo principal fue analizar las relaciones explicativas entre las competencias interculturales, identidad nacional y comportamiento ecológico en estudiantes que se forman para ser docentes de nivel secundario en Ciencias Sociales en Lima.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#0277bd;">Doctora en Educación</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1515" target="_blank">Título: Estrategia metodológica para desarrollar el liderazgo pedagógico en directivos de instituciones educativas públicas técnicas de Lima</a>
+<div class="card-field"><strong>Autor:</strong> Jimenéz Chumacero, Rosa Victoria</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Doctorado en Educación</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue promover el desarrollo del liderazgo pedagógico a través de una estrategia metodológica en directivos de instituciones educativas públicas técnicas de Lima Metropolitana.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#0277bd;">Doctor en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1544" target="_blank">Título: Inteligencia emocional y afrontamiento al estrés según facultades académicas en estudiantes de educación superior postconfinamiento</a>
+<div class="card-field"><strong>Autor:</strong> Gutiérrez Heredia, Johnny Oscar</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Doctorado en Psicología</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito fue determinar la asociación entre la inteligencia emocional y los estilos de afrontamiento frente al estrés, considerando la facultad académica de los estudiantes universitarios en el contexto postconfinamiento por COVID-19. Los resultados evidenciaron una relación significativa entre la inteligencia emocional y los estilos de afrontamiento.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#0277bd;">Doctora en Psicología</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1518" target="_blank">Título: Discapacidad y mecanismos de desconexión moral en adolescentes de Lima: un aporte a la psicología educativa</a>
+<div class="card-field"><strong>Autor:</strong> Torres Ortiz, Karin Mercedes</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-field"><strong>Programa:</strong> Programa Académico de Doctorado en Psicología</div>
+<div class="card-resumen"><strong>Resumen:</strong> El propósito fue examinar la relación entre las actitudes hacia la discapacidad y los mecanismos de desconexión moral en adolescentes de una institución educativa en Lima. Los hallazgos revelan una relación significativa y directa entre las variables examinadas.</div>
+</div>
+</div><!-- fin sec tesis -->
+
+<div class="sec" id="libros">
+<div class="seccion-titulo" style="background:#ffe0b2;border-left-color:#e65100;color:#bf360c;text-align:center;">📖 LIBROS</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1498" target="_blank">Título: Ciencias de datos y sus aplicaciones: guía introductoria para principiantes [Extracto]</a>
+<div class="card-field"><strong>Autor:</strong> García Vilcapoma, Gladys Hortencia; Valdivia Camacho, Gloria Esther; Liendo Arévalo, Milner David; Huarcaya Junes, Alejandrina Nelly</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Guía integral orientada a estudiantes y profesionales de diversas disciplinas interesados en la Ciencia de Datos. Su propósito es alfabetizar en el uso de datos y preparar a los lectores para enfrentar los desafíos del análisis de datos en un mundo dominado por la tecnología.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1499" target="_blank">Título: Paisaje agrocultural y patrimonio cultural vernáculo: técnicas ancestrales y tecnología inversa para el desarrollo campesino sostenible [Extracto]</a>
+<div class="card-field"><strong>Autor:</strong> De Orellana Rojas, Juan Eduardo; Miranda North, Rossana Eli</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Obra académica que analiza el valor cultural, histórico y económico del paisaje rural en el Perú, haciendo énfasis en la recuperación de técnicas ancestrales para el desarrollo sostenible del campesinado.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1496" target="_blank">Título: Trastornos en el aprendizaje: alternativas de intervención psicopedagógico [Extracto]</a>
+<div class="card-field"><strong>Autor:</strong> Mendoza Carrasco, Mariella Victoria; Quezada Aguilar, Miluska Elizabeth; Quiroz Medina, Dora Perceveranda; Berrospi Valdivia, Mariela</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-resumen"><strong>Resumen:</strong> El libro tiene por finalidad dar luces a los docentes para detectar, evaluar, diagnosticar y realizar un plan de abordaje psicopedagógico como respuesta a la atención a la diversidad, para afrontar y manejar las alteraciones presentadas en diversos estudiantes en el aula de clase.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1497" target="_blank">Título: El (ab)uso de la ética: manual contra la incapacidad moral permanente [Extracto]</a>
+<div class="card-field"><strong>Autor:</strong> Ibáñez, Franklin</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-resumen"><strong>Resumen:</strong> El libro desarrolla el tema de la incapacidad moral permanente y el mal uso de la ética. Sirve para cualquier persona interesada en conocer esta disciplina y conceptos afines como moral, valores, ética profesional o la ética en la función pública.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1500" target="_blank">Título: Investigación de tesis con temas de mujer en la universidad de la mujer (1969 - 2023) [Extracto]</a>
+<div class="card-field"><strong>Autor:</strong> Zanolo Martinuzzi, Bruno; Quezada Zevallos, Jenny</div>
+<div class="card-field"><strong>Año:</strong> 2024</div>
+<div class="card-resumen"><strong>Resumen:</strong> Estudio bibliométrico que analiza la proporción de trabajos centrados en temas de la mujer, en las tesis de pregrado y posgrado de la Universidad Femenina del Sagrado Corazón, sustentadas entre 1969 y 2023.</div>
+</div>
+</div><!-- fin libros -->
+
+<div class="sec" id="pubs">
+<div class="seccion-titulo" style="background:#b2ebf2;border-left-color:#00838f;color:#006064;text-align:center;">🔬 PUBLICACIONES CIENTÍFICAS</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1501" target="_blank">Título: Influence of sociodemographic, socioeconomic, and health factors on depression in the Peruvian population: a cross-sectional study</a>
+<div class="card-field"><strong>Autor:</strong> Basauri Delgado, Miguel; Mesía Guevara, José Alfonso; Saintila, Jacksaint</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Se examina la influencia de factores sociodemográficos, socioeconómicos y de salud sobre la depresión en la población adulta peruana, usando datos de una encuesta representativa a nivel nacional entre 2020 y 2022.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1502" target="_blank">Título: Impactos del cambio climático en la comunidad campesina de Conopa, Pomabamba, Áncash, Perú desde las voces de mujeres, comuneros y autoridades quechuahablantes</a>
+<div class="card-field"><strong>Autor:</strong> Torres Chavarría, Luis; Calcin Figueroa, José Eduardo</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> El artículo analiza los impactos del cambio climático en la comunidad campesina de Conopa desde las voces de mujeres, comuneros y autoridades quechuahablantes, describiendo sus efectos en la agricultura, ganadería, fauna silvestre, flora nativa y ecosistemas.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1530" target="_blank">Título: Importancia de la presencia parental en el neurodesarrollo del niño</a>
+<div class="card-field"><strong>Autor:</strong> Pedraza Ricra, Deysi; Yapo Esteban, Ruth Gabriela; More Espinoza, Maryuri Natalia; Basauri Delgado, Miguel Ángel</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo es describir la importancia de la presencia parental en el neurodesarrollo del niño. La presencia parental mediante el apego, contacto y cuidado es fundamental para evitar perjuicios asociados como problemas conductuales o alteraciones del neurodesarrollo.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1531" target="_blank">Título: Predictors of self-care self-efficacy in adults familiar with palliative care: the role of patient-centered communication, health, and well-being</a>
+<div class="card-field"><strong>Autor:</strong> Ramos Vera, Cristian; Basauri Delgado, Miguel; Krikorian, Alicia; Calizaya Milla, Yaquelin E.; Saintila, Jacksaint</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Se examinan los efectos directos e indirectos de la calidad de atención, la comunicación centrada en el paciente, la salud percibida y el bienestar emocional sobre la autoeficacia en el autocuidado en adultos americanos con conocimiento de cuidados paliativos.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1532" target="_blank">Título: Transformando actitudes hacia el desarrollo sostenible: un análisis comparativo del impacto curricular en dos universidades</a>
+<div class="card-field"><strong>Autor:</strong> Rubio Campos, Lucila Milagros; et al.</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> El objetivo fue determinar el impacto de la inclusión del curso "Objetivos de Desarrollo Sostenible" en las actitudes hacia el desarrollo sostenible de estudiantes universitarios en Perú.</div>
+</div>
+<div class="card">
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1533" target="_blank">Título: Respuesta a: observaciones metodológicas sobre el artículo "Una mezcla láctea fortificada con hierro y zinc mejora los niveles de hemoglobina en niños de 2 a 10 años en una comunidad andina en Perú"</a>
+<div class="card-field"><strong>Autor:</strong> Paz Olivas, Youmi; et al.</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Carta al editor en respuesta a observaciones metodológicas sobre el artículo indicado.</div>
+</div>
+</div><!-- fin pubs -->
+
+<div class="sec" id="docs">
+<div class="seccion-titulo" style="background:#eceff1;border-left-color:#546e7a;color:#37474f;text-align:center;">📁 DOCUMENTOS DE REPOSITORIO</div>
+<div class="card">
+<span class="card-badge" style="background:#00838f;">Documento de Repositorio</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1506" target="_blank">Políticas del repositorio institucional</a>
+<div class="card-field"><strong>Autor:</strong> Universidad Femenina del Sagrado Corazón</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Contiene normativa interna acerca del depósito de obras en el Repositorio Institucional UNIFÉ.</div>
+</div>
+<div class="card">
+<span class="card-badge" style="background:#00838f;">Documento de Repositorio</span>
+<a class="card-titulo" href="https://hdl.handle.net/20.500.11955/1520" target="_blank">Guía de uso del repositorio institucional</a>
+<div class="card-field"><strong>Autor:</strong> Universidad Femenina del Sagrado Corazón</div>
+<div class="card-field"><strong>Año:</strong> 2025</div>
+<div class="card-resumen"><strong>Resumen:</strong> Presenta una guía de cómo realizar búsquedas y principales características del repositorio para el usuario.</div>
+</div>
+</div><!-- fin docs -->
+
+<div class="no-results" id="noResults">No se encontraron resultados para tu búsqueda.</div>
+</main>
+
+<script>
+function tab(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  // Limpiar búsqueda al cambiar de tab
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchCount').classList.remove('visible');
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('hidden'));
+  document.querySelectorAll('.seccion-titulo').forEach(s => s.classList.remove('hidden'));
+  document.getElementById('noResults').style.display = 'none';
+}
+
+function filterCards() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const countEl = document.getElementById('searchCount');
+  const noResults = document.getElementById('noResults');
+
+  // Solo filtrar en la sección activa
+  const activeSec = document.querySelector('.sec.on');
+  if (!activeSec) return;
+
+  const cards = activeSec.querySelectorAll('.card');
+  let visible = 0;
+
+  if (query === '') {
+    cards.forEach(c => c.classList.remove('hidden'));
+    activeSec.querySelectorAll('.seccion-titulo').forEach(s => s.classList.remove('hidden'));
+    countEl.classList.remove('visible');
+    noResults.style.display = 'none';
+    return;
+  }
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (text.includes(query)) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Ocultar subtítulos de sección si no hay cards visibles bajo ellos
+  activeSec.querySelectorAll('.seccion-titulo').forEach(titulo => {
+    let next = titulo.nextElementSibling;
+    let hasVisible = false;
+    while (next && !next.classList.contains('seccion-titulo')) {
+      if (next.classList.contains('card') && !next.classList.contains('hidden')) {
+        hasVisible = true;
+        break;
+      }
+      next = next.nextElementSibling;
+    }
+    titulo.classList.toggle('hidden', !hasVisible);
+  });
+
+  countEl.textContent = visible + ' resultado' + (visible !== 1 ? 's' : '');
+  countEl.classList.add('visible');
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
